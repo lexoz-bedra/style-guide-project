@@ -30,6 +30,7 @@ nav:
   - Стиль изложения:
       - Голос и тон: style/voice-and-tone.md
       - Синтаксис: style/syntax.md
+      - Доступность: style/accessibility.md
   - Орфография и пунктуация: spelling.md
   - Оформление текста:
       - Структура документа: formatting/structure.md
