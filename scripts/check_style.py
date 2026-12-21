@@ -7,7 +7,7 @@
   показывается аннотацией на строке).
 
 Правила: ОП-01, ОП-04 – ОП-08, СТ-02, СТ-03, СТ-09, СТ-13, ПР-06, ОФ-01, ОФ-03,
-МД-06, МД-08, МД-09, СЛ-02, СЛ-03. Список терминов лежит в scripts/terms.txt.
+МД-06, МД-08, МД-09, СЛ-02, СЛ-03, ДТ-05, ДТ-07. Список терминов лежит в scripts/terms.txt.
 
 Не проверяются: блоки кода, текст в обратных кавычках и в «ёлочках»,
 строки с примерами «Неверно», строки примечаний (`!!!`).
@@ -49,6 +49,10 @@ BAD_UNIT = re.compile(r"\d(?:МБ|КБ|ГБ|ТБ|Мб|Кб|Гб|мс|кг|км|�
 BLOCKQUOTE_NOTE = re.compile(r"^>\s*\**(?:Примечание|Внимание|Важно|Совет|Предупреждение)")
 FILE_NAME = re.compile(r"^[a-z0-9-]+$")
 
+LINK_TEXT = re.compile(r"(?<!!)\[([^\]]*)\]\([^)]*\)")
+BAD_LINK_TEXT = {"здесь", "тут", "ссылка", "по ссылке", "эта ссылка", "перейдите", "подробнее", "читать далее", "ещё", "link", "here", "click here"}
+CODE_SPAN = re.compile(r"`[^`]*`")
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B06\u2705\u274C]")
 MAX_SENTENCE = 25
 MAX_PARENTHESES = 8
 MAX_HEADING = 8
@@ -160,6 +164,12 @@ def check_file(path: Path, terms) -> list[tuple[str, int, str]]:
         if first_we is None and WE.search(text):
             first_we = number
         has_you = has_you or bool(YOU.search(text))
+        bare = CODE_SPAN.sub("", line)
+        for match in LINK_TEXT.finditer(bare):
+            if match.group(1).strip().lower().rstrip(".:") in BAD_LINK_TEXT:
+                found.append((ERROR, number, f"текст ссылки «{match.group(1)}» непонятен без контекста: опишите, куда ведёт ссылка (ДТ-05)"))
+        for match in EMOJI.finditer(bare):
+            found.append((WARNING, number, f"эмодзи «{match.group(0)}» вместо слова: замените текстом (ДТ-07)"))
         if BLOCKQUOTE_NOTE.match(line):
             found.append((WARNING, number, "примечание цитатой: используйте блок `!!! note` (МД-08)"))
         if is_plain(line) and index + 1 < len(lines) and not skipped_flags[index + 1] and is_plain(lines[index + 1]):
