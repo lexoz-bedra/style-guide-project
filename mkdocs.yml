@@ -41,6 +41,7 @@ nav:
       - README: doc-templates/readme.md
       - Пошаговая инструкция: doc-templates/how-to.md
       - Раздел проектного документа: doc-templates/project-doc.md
+  - Проверка руководства: test-documents.md
   - Точечные рекомендации: specific.md
   - Словари и глоссарии: glossary.md
   - Процесс и ревью: process.md
