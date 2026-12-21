@@ -1,0 +1,47 @@
+site_name: Руководство по стилю проектной документации
+site_description: Стайлгайд по разработке и оформлению документации программных проектов
+site_author: Рудникова Виктория Олеговна
+repo_url: https://github.com/lexoz-bedra/style-guide-project
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  language: ru
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.action.edit
+    - search.suggest
+    - navigation.indexes
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - О руководстве: index.md
+  - Принципы: principles.md
+  - Стиль изложения:
+      - Голос и тон: style/voice-and-tone.md
+      - Синтаксис: style/syntax.md
+  - Орфография и пунктуация: spelling.md
+  - Оформление текста:
+      - Структура документа: formatting/structure.md
+      - Элементы текста: formatting/elements.md
+  - Правила работы с Markdown: markdown.md
+  - Шаблоны:
+      - doc-templates/index.md
+      - README: doc-templates/readme.md
+      - Пошаговая инструкция: doc-templates/how-to.md
+      - Раздел проектного документа: doc-templates/project-doc.md
+  - Точечные рекомендации: specific.md
+  - Словари и глоссарии: glossary.md
+  - Процесс и ревью: process.md
+  - Чек-лист: checklist.md
+  - История изменений: changelog.md
