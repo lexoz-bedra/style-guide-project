@@ -23,11 +23,24 @@ mkdocs serve
 | `scripts/check_stopwords.py` | проверка стоп-слов |
 | `scripts/check_typography.py` | проверка тире, дефисов и кавычек |
 | `scripts/check_style.py` | проверка правил стиля: ё, даты, числа, единицы, обращение «вы», термины, структура файла, длина предложений и заголовков |
+| `scripts/audit_docx.py` | проверка готовых файлов DOCX: поля, шрифт, интервал, подписи и ссылки на них, типографика, стоп-слова |
+| `scripts/gost_docx.py` | заготовка документа DOCX с оформлением по ГОСТ |
+| `tests/` | тесты скриптов для DOCX |
 | `scripts/terms.txt` | список терминов и написания названий для `check_style.py` |
 | `mkdocs.yml` | настройки сайта и навигация |
 | `.markdownlint.yaml` | правила линтинга Markdown |
 | `.github/workflows/` | автоматические проверки и публикация |
 | `CONTRIBUTING.md` | как вносить изменения |
+
+## Проверка документов DOCX
+
+```bash
+pip install -r requirements-docx.txt
+python3 scripts/gost_docx.py report.docx "Название документа"
+python3 scripts/audit_docx.py report.docx
+```
+
+Первый скрипт создаёт заготовку, второй проверяет любой готовый документ и печатает список замечаний.
 
 ## Как внести вклад
 

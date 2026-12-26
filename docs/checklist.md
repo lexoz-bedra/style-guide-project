@@ -31,4 +31,4 @@
 - [ ] `markdownlint` без замечаний.
 - [ ] `python3 scripts/check_stopwords.py docs`, `python3 scripts/check_typography.py docs` и `python3 scripts/check_style.py docs` без замечаний.
 - [ ] `mkdocs build --strict` без ошибок и предупреждений.
-- [ ] Для файла Word/PDF – оформление по ТР-08 и ТР-09.
+- [ ] Для файла Word/PDF – оформление по ТР-08 и ТР-09. Файл DOCX проверяет скрипт `python3 scripts/audit_docx.py <файл>`.
