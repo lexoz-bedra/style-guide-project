@@ -67,6 +67,14 @@ def add_text(document, text: str):
     return paragraph
 
 
+def add_structural_heading(document, text: str):
+    """Добавляет структурный заголовок: прописными, по центру, без номера (ТР-08)."""
+    heading = document.add_heading(text.upper(), level=1)
+    heading.alignment = ALIGN.CENTER
+    heading.paragraph_format.first_line_indent = Cm(0)
+    return heading
+
+
 def add_table(document, number: str, title: str, rows: list[list[str]]):
     """Добавляет таблицу с подписью сверху. Первая строка – заголовок."""
     caption = document.add_paragraph(f"Таблица {number} – {title}")
@@ -97,7 +105,7 @@ def template(title: str):
     document.add_heading("1 Название раздела", level=1)
     add_text(document, "Пример оформления таблицы приведён в таблице 1.")
     add_table(document, "1", "Название таблицы", [["Показатель", "Значение"], ["Пример", "15 мс"]])
-    document.add_heading("Список использованных источников", level=1)
+    add_structural_heading(document, "Список использованных источников")
     add_text(document, "1. Описание источника по ГОСТ Р 7.0.100–2018.")
     return document
 

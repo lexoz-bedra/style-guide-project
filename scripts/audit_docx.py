@@ -27,7 +27,9 @@ from check_style import YO
 from check_typography import CHECKS as TYPOGRAPHY
 
 MARGINS = (30, 15, 20, 20)            # левое, правое, верхнее, нижнее
-LANDSCAPE = (20, 20, 30, 15)          # тот же лист, повёрнутый на 90°
+# Альбомный лист подшивают верхним краем, поэтому 30 мм остаются со стороны
+# подшивки: сверху, а не слева.
+LANDSCAPE = (20, 20, 30, 15)
 FONT, SIZE, SPACING = "Times New Roman", 14, 1.5
 MONOSPACE = {"Courier New", "Consolas", "Courier", "Menlo"}
 QUOTED = re.compile(r"«[^»]*»|„[^“]*“|https?://\S+")

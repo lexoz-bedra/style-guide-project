@@ -20,6 +20,12 @@ def test_template_is_clean(tmp_path):
     assert result(template("Проверка"), tmp_path) == []
 
 
+def test_structural_heading():
+    heading = template("Проверка").paragraphs[-2]
+    assert heading.text == "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"
+    assert heading.alignment == 1
+
+
 def test_margins(tmp_path):
     document = template("Проверка")
     document.sections[0].left_margin = Mm(20)
